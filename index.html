@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyLearn — Learn Python in your browser</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2300d4ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='bold' text-anchor='middle' fill='white'%3E%26gt;_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<style>
+:root{
+  --bg:#0b0d17; --surface:#121629; --surface2:#171c34; --border:#242a4a;
+  --text:#e8eaf6; --muted:#8e97c0; --accent:#7c5cff; --accent2:#00d4ff;
+  --ok:#3ddc97; --err:#ff6b81; --warn:#ffc857;
+  --grad:linear-gradient(135deg,#7c5cff,#00d4ff);
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --sans:'Space Grotesk',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.65;min-height:100vh;
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(124,92,255,.18),transparent 60%),radial-gradient(700px 400px at -10% 110%,rgba(0,212,255,.10),transparent 60%);
+  background-attachment:fixed}
+code{font-family:var(--mono);font-size:.88em;background:rgba(124,92,255,.16);color:#c9bdff;padding:.1em .45em;border-radius:6px}
+
+/* top bar */
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:12px 22px;
+  background:rgba(11,13,23,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:-.01em;text-decoration:none;color:var(--text)}
+.brand svg{width:34px;height:34px;flex:none}
+.brand span em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.spacer{flex:1}
+.progress{display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--muted)}
+.bar{width:150px;height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;border:1px solid var(--border)}
+.bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .5s}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;padding:5px 12px;border-radius:99px;background:var(--surface2);border:1px solid var(--border);color:var(--muted)}
+.pill b{width:8px;height:8px;border-radius:50%;background:var(--warn);animation:pulse 1.2s infinite}
+.pill.ready b{background:var(--ok);animation:none}
+@keyframes pulse{50%{opacity:.3}}
+.menu-btn{display:none;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:7px 11px;font-size:1.1rem;cursor:pointer}
+
+/* layout */
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1400px;margin:0 auto}
+nav{position:sticky;top:61px;align-self:start;height:calc(100vh - 61px);overflow-y:auto;padding:22px 16px 40px 22px;border-right:1px solid var(--border)}
+nav h4{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:0 0 12px 8px}
+nav a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500;transition:.15s;margin-bottom:2px}
+nav a:hover{background:var(--surface2);color:var(--text)}
+nav a.active{background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(0,212,255,.12));color:#fff;box-shadow:inset 0 0 0 1px rgba(124,92,255,.5)}
+nav a .n{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:.8rem;font-weight:700;background:var(--surface2);border:1px solid var(--border);font-family:var(--mono)}
+nav a.done .n{background:rgba(61,220,151,.15);border-color:rgba(61,220,151,.5);color:var(--ok)}
+nav a.active .n{background:var(--grad);border-color:transparent;color:#fff}
+
+main{padding:34px clamp(18px,4vw,56px) 80px;min-width:0}
+.hero{margin-bottom:28px}
+.crumb{display:inline-flex;gap:8px;align-items:center;font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:var(--accent2);font-weight:600}
+h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.1;letter-spacing:-.025em;margin:10px 0 12px}
+h1 .emoji{margin-right:10px}
+.lead{font-size:1.1rem;color:#b9c0e6;max-width:70ch}
+h2{font-size:1.35rem;margin:38px 0 8px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:22px;border-radius:4px;background:var(--grad)}
+p{margin:8px 0;max-width:75ch;color:#c9cfee}
+
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0 6px}
+.key{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;position:relative;overflow:hidden}
+.key::after{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--grad)}
+.key h3{font-size:.98rem;margin-bottom:4px}
+.key p{font-size:.9rem;margin:0;color:var(--muted)}
+
+/* example card */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;margin:16px 0;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.28)}
+.card-head{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--surface2);border-bottom:1px solid var(--border)}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.card-title{font-weight:600;font-size:.95rem}
+.card-desc{color:var(--muted);font-size:.85rem;padding:12px 18px 0}
+.btns{margin-left:auto;display:flex;gap:8px}
+button{font-family:var(--sans);cursor:pointer;border:0;border-radius:10px;font-weight:600;font-size:.88rem;padding:8px 16px;transition:.15s}
+.run{background:var(--grad);color:#fff;box-shadow:0 4px 18px rgba(124,92,255,.45)}
+.run:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.run:disabled{opacity:.6;cursor:wait;transform:none}
+.ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.ghost:hover{color:var(--text);border-color:var(--accent)}
+textarea{display:block;width:100%;background:#0d1020;color:#e6e9ff;border:0;outline:0;resize:none;padding:16px 18px;font-family:var(--mono);font-size:.9rem;line-height:1.7;tab-size:4;white-space:pre;overflow-x:auto;min-height:90px}
+textarea:focus{background:#0f1326}
+.out-label{display:flex;align-items:center;gap:8px;padding:7px 18px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--border);background:var(--surface2)}
+.out-label b{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.out-label.ok b{background:var(--ok)}.out-label.bad b{background:var(--err)}
+pre.out{font-family:var(--mono);font-size:.88rem;line-height:1.65;padding:14px 18px;min-height:52px;max-height:340px;overflow:auto;background:#080a14;color:#b6f5cf;white-space:pre-wrap;word-break:break-word}
+pre.out.muted{color:#566090;font-style:italic}
+pre.out.error{color:#ff9aa9}
+
+/* challenge */
+.challenge{margin-top:40px;border-radius:20px;padding:2px;background:var(--grad)}
+.challenge-in{background:var(--bg);border-radius:18px;padding:22px 22px 14px}
+.challenge h2{margin-top:0}
+.challenge .tag{font-size:.72rem;background:rgba(255,200,87,.15);color:var(--warn);padding:3px 10px;border-radius:99px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+details{margin:10px 0 6px}
+summary{cursor:pointer;color:var(--accent2);font-weight:600;font-size:.9rem;padding:6px 0}
+details pre{margin-top:8px;background:#080a14;border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-family:var(--mono);font-size:.86rem;overflow:auto;color:#d6dbff;line-height:1.65}
+.tip{display:flex;gap:12px;background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.25);border-radius:14px;padding:12px 16px;margin:16px 0;font-size:.92rem;color:#bfeeff}
+.practice-hint{
+  display:flex;align-items:flex-start;gap:9px;
+  margin:8px 0 14px;padding:10px 13px;border-radius:10px;
+  background:rgba(255,190,70,.12);
+  border:1px solid rgba(255,190,70,.42);
+  color:#f2b84b;font-size:.88rem;line-height:1.5;
+}
+.practice-hint .hint-label{font-weight:800;letter-spacing:.02em;white-space:nowrap}
+body[data-theme="light"] .practice-hint{
+  background:#fff7df;border-color:#e5b74b;color:#805400;
+}
+
+.pager{display:flex;gap:14px;justify-content:space-between;align-items:center;margin-top:44px;flex-wrap:wrap}
+.pager button{padding:12px 22px;font-size:.95rem}
+.complete{background:rgba(61,220,151,.14);color:var(--ok);border:1px solid rgba(61,220,151,.5)}
+.complete.is{background:var(--ok);color:#06241a}
+.next{background:var(--grad);color:#fff}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  nav{position:fixed;inset:61px 0 0 0;z-index:20;background:var(--bg);height:auto;transform:translateX(-100%);transition:.25s;border:0}
+  nav.open{transform:none}
+  .menu-btn{display:block}
+  .bar{width:70px}
+  .progress span{display:none}
+}
+@media (max-width:520px){.pill span{display:none}}
+
+
+.quiz-panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:clamp(14px,3vw,26px)}
+.quiz-question{border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:14px 0}
+.quiz-question legend{font-weight:700;padding:0 5px;color:var(--text)}
+.quiz-choice{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:5px 0;border-radius:9px;background:var(--surface2);cursor:pointer;color:var(--text)}
+.quiz-choice input{accent-color:var(--accent);width:17px;height:17px}
+.quiz-submit{margin:12px 0}
+.quiz-results{padding:15px;background:var(--surface2);border-radius:14px;margin-top:14px}
+.quiz-feedback{padding:8px 10px;border-left:3px solid var(--warn);margin:7px 0;font-size:.9rem}
+.quiz-feedback.right{border-color:var(--ok)}.quiz-feedback.review{border-color:var(--warn)}
+.certificate{margin:26px 0;padding:clamp(20px,5vw,48px);text-align:center;border:5px double #d9b65d;border-radius:22px;background:linear-gradient(135deg,#fff9e8,#f4e4b9);color:#43330b;box-shadow:0 15px 45px rgba(0,0,0,.18)}
+.certificate h2{justify-content:center;color:#634a0a;font-size:clamp(1.5rem,4vw,2.4rem);margin:10px 0}
+.certificate h2::before{display:none}.certificate p{color:#5d4a1a;margin:10px auto}
+.cert-kicker{font-size:.8rem;letter-spacing:.18em;font-weight:800;color:#806317}
+.cert-star{color:#b58a22;font-size:1.5rem;margin:10px}
+.cert-name{font:700 clamp(1.4rem,4vw,2.2rem) var(--sans);text-align:center;color:#342708;background:transparent;border:0;border-bottom:2px solid #b58a22;max-width:100%;width:min(520px,95%);padding:8px;margin:12px}
+.cert-score{font-size:1.1rem;font-weight:800;color:#7c5a0d;margin:15px}
+.cert-date{font-size:.9rem}.cert-footer{font-style:italic;margin:18px;color:#6a5318}
+@media print{body{background:white!important;color:#222!important}header,nav,.pager,.quiz-panel,.hero,.tip,.practice-hint{display:none!important}.layout{display:block!important}main{padding:0!important}.certificate{display:block!important;box-shadow:none;page-break-inside:avoid;margin:0 auto;width:100%;background:white!important}.print-cert{display:none!important}.cert-name{border:0}}
+
+/* Theme switch */
+.theme-btn{white-space:nowrap;padding:7px 12px}
+body[data-theme="light"]{
+  --bg:#f5f7ff;--surface:#ffffff;--surface2:#eaf0ff;--border:#d5def3;
+  --text:#18213d;--muted:#63708f;--accent:#6545e8;--accent2:#087da8;
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(124,92,255,.12),transparent 60%),radial-gradient(700px 400px at -10% 110%,rgba(0,150,200,.08),transparent 60%);
+}
+body[data-theme="light"] header{background:rgba(245,247,255,.88)}
+body[data-theme="light"] nav a.active{color:#18213d}
+body[data-theme="light"] .lead{color:#485777}
+body[data-theme="light"] p{color:#455371}
+body[data-theme="light"] textarea{background:#f7f9ff;color:#202846}
+body[data-theme="light"] textarea:focus{background:#fff}
+body[data-theme="light"] pre.out,body[data-theme="light"] details pre{background:#f0f3fc;color:#234d3b}
+body[data-theme="light"] .challenge-in{background:var(--bg)}
+body[data-theme="light"] .out.muted{color:#7783a5}
+@media(max-width:520px){.theme-btn{font-size:.75rem;padding:6px 8px}}
+</style>
+</head>
+<body>
+<header>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle lessons">☰</button>
+  <a class="brand" href="#lesson-1">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#00d4ff"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#lg)"/><text x="32" y="43" font-family="monospace" font-size="28" font-weight="bold" text-anchor="middle" fill="#fff">&gt;_</text></svg>
+    <span>Py<em>Learn</em></span>
+  </a>
+  <div class="spacer"></div>
+  <button class="ghost theme-btn" id="themeBtn" type="button" aria-label="Switch theme">☀️ Light</button>
+  <div class="progress"><span id="progText">0 / 10 done</span><div class="bar"><i id="progBar"></i></div></div>
+  <div class="pill" id="pyStatus"><b></b><span id="pyStatusText">Loading Python…</span></div>
+</header>
+
+<div class="layout">
+  <nav id="nav"><h4>Python Basics</h4><div id="navList"></div></nav>
+  <main id="main"></main>
+</div>
+
+<script>
+/* =====================  LESSON CONTENT  ===================== */
+const LESSONS = [
+{
+  title:"Hello, Python!", emoji:"👋",
+  lead:"Every programmer starts here. You will make the computer talk using the <code>print()</code> function.",
+  keys:[
+    ["print()","Shows text or numbers on the screen."],
+    ["Strings","Text goes inside quotes: \"hello\" or 'hello'."],
+    ["# Comments","Anything after # is a note for humans. Python ignores it."]
+  ],
+  examples:[
+    {title:"Your first program", desc:"Press Run to see what each line prints. Then change the text and run again!",
+     code:String.raw`# This is a comment - Python ignores it
+print("Hello, World!")
+print("Welcome to Python 🐍")
+print(2026)
+print(3 + 4)`},
+    {title:"print() superpowers", desc:"print() can take extra options: sep changes the separator, end changes what comes at the end.",
+     code:String.raw`print("A", "B", "C")
+print("A", "B", "C", sep="-")
+
+print("Loading", end="...")
+print("done!")
+
+print("Line one\nLine two")   # \n means new line`}
+  ],
+  tip:"Python is picky about quotes and brackets. Every opening <code>(</code> needs a closing <code>)</code>.",
+  challenge:{
+    prompt:"Print your name on the first line and your favorite food on the second line.",
+    starter:String.raw`# Line 1: print your name
+# Line 2: print your favorite food
+`,
+    solution:String.raw`print("My name is Maya")
+print("My favorite food is pizza")`
+  }
+},
+{
+  title:"Variables", emoji:"📦",
+  lead:"A variable is a labeled box that stores a value so you can use it again later.",
+  keys:[
+    ["name = value","One <code>=</code> means “store this value in this name”."],
+    ["f-strings","Put <code>f</code> before a string to insert variables with {curly} brackets."],
+    ["type()","Tells you what kind of data a value is."]
+  ],
+  examples:[
+    {title:"Creating variables", desc:"Four different kinds of values stored in four variables.",
+     code:String.raw`name = "Maya"
+age = 15
+height = 1.62
+is_student = True
+
+print(name)
+print("Age:", age)
+print(f"{name} is {age} years old and {height} m tall.")
+print("Student?", is_student)`},
+    {title:"Changing variables", desc:"Variables can change. You can even swap two of them in one line!",
+     code:String.raw`score = 10
+print("Before:", score)
+score = score + 5
+score += 5          # shortcut for score = score + 5
+print("After:", score)
+
+a, b = 1, 2
+a, b = b, a         # swap!
+print("a =", a, "b =", b)
+
+print(type(score))
+print(type("hi"))
+print(type(3.14))
+print(type(True))`}
+  ],
+  tip:"Good names make code readable: <code>player_score</code> is better than <code>x</code>. Use lowercase and underscores.",
+  challenge:{
+    prompt:"Store a city name and its population (in millions) in two variables, then print a sentence using an f-string.",
+    starter:String.raw`city = ""
+population = 0
+
+# print a sentence like: Tokyo has about 14 million people.
+`,
+    solution:String.raw`city = "Tokyo"
+population = 14
+print(f"{city} has about {population} million people.")`
+  }
+},
+{
+  title:"Numbers & Math", emoji:"🧮",
+  lead:"Python is a super calculator. Learn the operators and a few handy math tools.",
+  keys:[
+    ["/  vs  //","<code>7 / 2</code> is 3.5 but <code>7 // 2</code> is 3 (whole-number division)."],
+    ["%","The remainder after dividing. Great for checking even/odd."],
+    ["**","Power: <code>2 ** 5</code> means 2×2×2×2×2."]
+  ],
+  examples:[
+    {title:"Math operators", desc:"Guess each answer before you run it.",
+     code:String.raw`print(7 + 3)    # addition        -> 10
+print(7 - 3)    # subtraction     -> 4
+print(7 * 3)    # multiplication  -> 21
+print(7 / 2)    # division        -> 3.5
+print(7 // 2)   # floor division  -> 3
+print(7 % 2)    # remainder       -> 1
+print(2 ** 5)   # power           -> 32`},
+    {title:"Handy math tools", desc:"Python includes a math module with many useful functions.",
+     code:String.raw`import math
+
+print(round(3.14159, 2))
+print(abs(-12))
+print(max(3, 9, 5), min(3, 9, 5))
+print(math.sqrt(144))
+
+radius = 5
+area = math.pi * radius ** 2
+print(f"Area of circle: {area:.2f}")`}
+  ],
+  tip:"Python follows the same order of operations as maths class: brackets first, then powers, then × ÷, then + −.",
+  challenge:{
+    prompt:"Convert 100°F to Celsius. Formula: (F − 32) × 5 ÷ 9. Print it with 1 decimal place.",
+    starter:String.raw`fahrenheit = 100
+# celsius = ...
+# print(...)
+`,
+    solution:String.raw`fahrenheit = 100
+celsius = (fahrenheit - 32) * 5 / 9
+print(f"{fahrenheit}°F = {celsius:.1f}°C")`
+  }
+},
+{
+  title:"Strings", emoji:"🔤",
+  lead:"Strings are text. Python gives you dozens of tools to slice, clean and transform them.",
+  keys:[
+    ["Indexing","<code>word[0]</code> is the first letter. <code>word[-1]</code> is the last."],
+    ["Slicing","<code>word[0:3]</code> takes letters from position 0 up to (not including) 3."],
+    ["Methods",".upper(), .lower(), .strip(), .replace(), .split() and more."]
+  ],
+  examples:[
+    {title:"Indexing & slicing", desc:"Python counts positions starting from 0.",
+     code:String.raw`word = "Python"
+print(word.upper())
+print(word.lower())
+print(len(word))
+print(word[0])      # P
+print(word[-1])     # n
+print(word[0:3])    # Pyt
+print(word[2:])     # thon`},
+    {title:"String methods", desc:"Clean up messy text and split it into pieces.",
+     code:String.raw`sentence = "  python is fun  "
+clean = sentence.strip()
+print(clean)
+print(clean.replace("fun", "awesome"))
+
+words = clean.split(" ")
+print(words)
+print("-".join(words))
+print("fun" in clean)
+
+price = 4.5
+print(f"Price: {price:.2f} USD")`}
+  ],
+  tip:"Strings are <b>immutable</b>: methods like <code>.upper()</code> give you a new string, they don't change the original.",
+  challenge:{
+    prompt:"Reverse the word using slicing <code>[::-1]</code>, then check if it is a palindrome (reads the same both ways).",
+    starter:String.raw`word = "level"
+# reverse = ...
+# print(reverse)
+# print(word == reverse)
+`,
+    solution:String.raw`word = "level"
+reverse = word[::-1]
+print(reverse)
+print(word == reverse)   # True`
+  }
+},
+{
+  title:"Lists", emoji:"📋",
+  lead:"A list holds many values in order. It is one of the most useful things in Python.",
+  keys:[
+    ["[ ]","Square brackets create a list: <code>[1, 2, 3]</code>."],
+    ["Methods",".append(), .remove(), .sort(), .pop() change a list."],
+    ["Comprehensions","Build a new list in one line: <code>[n*n for n in nums]</code>."]
+  ],
+  examples:[
+    {title:"Creating and changing a list", desc:"Lists can grow and shrink while your program runs.",
+     code:String.raw`fruits = ["apple", "banana", "cherry"]
+print(fruits)
+print(fruits[0])
+
+fruits.append("mango")
+fruits.remove("banana")
+print(fruits)
+print(len(fruits))
+
+fruits.sort()
+print(fruits)`},
+    {title:"Slicing and comprehensions", desc:"Do math on lists and filter them.",
+     code:String.raw`numbers = [4, 8, 15, 16, 23, 42]
+print(numbers[1:4])
+print(sum(numbers), min(numbers), max(numbers))
+
+squares = [n * n for n in numbers]
+print(squares)
+
+evens = [n for n in numbers if n % 2 == 0]
+print(evens)`}
+  ],
+  tip:"Lists can mix types: <code>[\"Maya\", 15, True]</code> is valid, but keeping one type per list is easier to work with.",
+  challenge:{
+    prompt:"Calculate the average of the scores list using <code>sum()</code> and <code>len()</code>.",
+    starter:String.raw`scores = [88, 92, 79, 95, 61]
+# average = ...
+# print(f"Average: {average:.1f}")
+`,
+    solution:String.raw`scores = [88, 92, 79, 95, 61]
+average = sum(scores) / len(scores)
+print(f"Average: {average:.1f}")`
+  }
+},
+{
+  title:"If / Else Decisions", emoji:"🔀",
+  lead:"Programs make choices. Use <code>if</code>, <code>elif</code> and <code>else</code> to run different code in different situations.",
+  keys:[
+    ["Indentation","The 4 spaces after a colon <code>:</code> are required. They show what belongs inside."],
+    ["Comparisons","<code>==</code> <code>!=</code> <code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code>"],
+    ["and / or / not","Combine conditions together."]
+  ],
+  examples:[
+    {title:"if, elif, else", desc:"Change age and run again to see another branch.",
+     code:String.raw`age = 16
+
+if age >= 18:
+    print("You can vote!")
+elif age >= 13:
+    print("You are a teenager.")
+else:
+    print("You are a kid.")`},
+    {title:"Combining conditions", desc:"Use and / or / not, and the handy 'in' keyword.",
+     code:String.raw`temperature = 28
+is_sunny = True
+
+if temperature > 25 and is_sunny:
+    print("Beach day! 🏖️")
+
+if not is_sunny:
+    print("Stay inside")
+
+number = 7
+if number % 2 == 0:
+    print(number, "is even")
+else:
+    print(number, "is odd")
+
+colors = ["red", "green"]
+print("red" in colors)`}
+  ],
+  tip:"<code>=</code> stores a value. <code>==</code> asks “are these equal?”. Mixing them up is the #1 beginner bug!",
+  challenge:{
+    prompt:"Turn a score into a letter: 90+ is A, 80+ is B, 70+ is C, anything else print 'Keep trying'.",
+    starter:String.raw`score = 85
+
+# write your if / elif / else here
+`,
+    solution:String.raw`score = 85
+
+if score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
+elif score >= 70:
+    print("C")
+else:
+    print("Keep trying")`
+  }
+},
+{
+  title:"Loops", emoji:"🔁",
+  lead:"Loops repeat code so you don't have to. Computers love repetition!",
+  keys:[
+    ["for","Repeat once for each item in a sequence."],
+    ["range(n)","Gives numbers 0 to n−1. <code>range(1, 6)</code> gives 1 to 5."],
+    ["while","Repeat as long as a condition stays true."]
+  ],
+  examples:[
+    {title:"for loops", desc:"Loop over numbers and over a list.",
+     code:String.raw`for i in range(5):
+    print("Count:", i)
+
+for fruit in ["apple", "banana", "cherry"]:
+    print("I like", fruit)`},
+    {title:"while, break, continue", desc:"Count down, skip a number, stop early, and print a times table.",
+     code:String.raw`n = 5
+while n > 0:
+    print(n)
+    n -= 1
+print("Liftoff! 🚀")
+
+for i in range(1, 11):
+    if i == 3:
+        continue      # skip 3
+    if i == 6:
+        break         # stop at 6
+    print("i =", i)
+
+for i in range(1, 6):
+    print(f"7 x {i} = {7 * i}")`}
+  ],
+  tip:"Careful with <code>while</code>: if the condition never becomes false, the loop runs forever and freezes the page!",
+  challenge:{
+    prompt:"FizzBuzz! For numbers 1–15: print 'Fizz' if divisible by 3, 'Buzz' if by 5, 'FizzBuzz' if both, otherwise the number.",
+    starter:String.raw`for number in range(1, 16):
+    pass   # replace this line with your code
+`,
+    solution:String.raw`for number in range(1, 16):
+    if number % 15 == 0:
+        print("FizzBuzz")
+    elif number % 3 == 0:
+        print("Fizz")
+    elif number % 5 == 0:
+        print("Buzz")
+    else:
+        print(number)`
+  }
+},
+{
+  title:"Functions", emoji:"⚙️",
+  lead:"A function is a reusable recipe. Write it once with <code>def</code>, use it as many times as you like.",
+  keys:[
+    ["def","Defines a function. Its body is indented."],
+    ["return","Sends a result back to whoever called the function."],
+    ["Parameters","Inputs in the brackets. They can have default values."]
+  ],
+  examples:[
+    {title:"Your first functions", desc:"Define first, then call.",
+     code:String.raw`def greet(name):
+    return f"Hello, {name}!"
+
+print(greet("Maya"))
+print(greet("Leo"))
+
+def add(a, b):
+    return a + b
+
+result = add(3, 4)
+print("3 + 4 =", result)`},
+    {title:"Defaults, multiple returns, lambda", desc:"More tricks to make functions flexible.",
+     code:String.raw`def power(base, exp=2):
+    return base ** exp
+
+print(power(5))        # uses default exp=2
+print(power(2, 10))
+
+def min_max(items):
+    return min(items), max(items)
+
+low, high = min_max([5, 2, 9, 1])
+print(low, high)
+
+double = lambda x: x * 2
+print(double(21))
+print(list(map(double, [1, 2, 3])))`}
+  ],
+  tip:"If a function has no <code>return</code>, it gives back <code>None</code>. Remember to return your answer!",
+  challenge:{
+    prompt:"Write <code>rectangle_area(width, height)</code> that returns the area. Calling it with 4 and 5 should print 20.",
+    starter:String.raw`def rectangle_area(width, height):
+    pass   # replace with your code
+
+print(rectangle_area(4, 5))
+`,
+    solution:String.raw`def rectangle_area(width, height):
+    return width * height
+
+print(rectangle_area(4, 5))   # 20`
+  }
+},
+{
+  title:"Dictionaries", emoji:"📖",
+  lead:"A dictionary stores data as key → value pairs, like a real dictionary stores word → meaning.",
+  keys:[
+    ["{ }","Curly brackets with <code>key: value</code> pairs."],
+    ["Lookup","<code>student[\"name\"]</code> finds the value for a key."],
+    [".get()","Safe lookup that won't crash if the key is missing."]
+  ],
+  examples:[
+    {title:"Creating and using a dictionary", desc:"Read, change, add and loop through a dictionary.",
+     code:String.raw`student = {"name": "Maya", "age": 15, "grade": "10th"}
+
+print(student["name"])
+student["age"] = 16
+student["city"] = "Dallas"
+print(student)
+
+for key, value in student.items():
+    print(key, "->", value)
+
+print(len(student))`},
+    {title:"Counting with a dictionary", desc:"A classic trick: count how many times each word appears.",
+     code:String.raw`prices = {"apple": 1.2, "banana": 0.5, "cherry": 3.0}
+print(prices.get("mango", "not sold"))
+
+text = "to be or not to be"
+counts = {}
+for word in text.split():
+    counts[word] = counts.get(word, 0) + 1
+print(counts)`}
+  ],
+  tip:"Keys must be unique and unchangeable (strings and numbers work great). Values can be anything, even lists or other dictionaries.",
+  challenge:{
+    prompt:"Count how many times each letter appears in 'banana' and print the dictionary.",
+    starter:String.raw`word = "banana"
+counts = {}
+
+# loop over the letters and fill counts
+
+print(counts)
+`,
+    solution:String.raw`word = "banana"
+counts = {}
+
+for letter in word:
+    counts[letter] = counts.get(letter, 0) + 1
+
+print(counts)   # {'b': 1, 'a': 3, 'n': 2}`
+  }
+},
+{
+  title:"Mini Projects", emoji:"🏆",
+  lead:"Time to combine everything: variables, lists, dictionaries, loops, decisions and functions.",
+  keys:[
+    ["Report card","Dictionaries + lists + functions + loops."],
+    ["Guessing game","Random numbers, loops and if/else."],
+    ["Next steps","Files, classes, modules, and libraries like pandas."]
+  ],
+  examples:[
+    {title:"Student report card", desc:"Calculate each student's average and grade, then find the top student.",
+     code:String.raw`students = {
+    "Maya": [88, 92, 95],
+    "Leo":  [72, 65, 80],
+    "Zoe":  [100, 98, 94],
+}
+
+def letter(avg):
+    if avg >= 90:
+        return "A"
+    elif avg >= 80:
+        return "B"
+    elif avg >= 70:
+        return "C"
+    return "D"
+
+print("=== REPORT CARD ===")
+for name, scores in students.items():
+    avg = sum(scores) / len(scores)
+    print(f"{name:<6} avg {avg:5.1f}  grade {letter(avg)}")
+
+best = max(students, key=lambda n: sum(students[n]))
+print("Top student:", best)`},
+    {title:"Number guessing game", desc:"The computer picks a secret number. Our 'player' keeps guessing until they win.",
+     code:String.raw`import random
+
+random.seed(7)                 # makes the game repeatable
+secret = random.randint(1, 20)
+guesses = [10, 15, 5, 8, secret]
+tries = 0
+
+for g in guesses:
+    tries += 1
+    if g < secret:
+        print(g, "is too low")
+    elif g > secret:
+        print(g, "is too high")
+    else:
+        print(g, "is correct! 🎉 Tries:", tries)
+        break`}
+  ],
+  tip:"You finished the basics! Ask for more lessons: file handling, classes, error handling, modules, data with pandas, and more.",
+  challenge:{
+    prompt:"Add a new student 'Sam' with your own scores, then print the average of the entire class (all scores of all students).",
+    starter:String.raw`students = {
+    "Maya": [88, 92, 95],
+    "Leo":  [72, 65, 80],
+}
+
+# add Sam here
+
+# collect all scores, then print the class average
+`,
+    solution:String.raw`students = {
+    "Maya": [88, 92, 95],
+    "Leo":  [72, 65, 80],
+}
+
+students["Sam"] = [90, 85, 77]
+
+all_scores = []
+for scores in students.values():
+    all_scores += scores
+
+print(f"Class average: {sum(all_scores) / len(all_scores):.1f}")`
+  }
+}
+];
+
+
+/* =====================  EXTRA CORE PYTHON LESSONS  ===================== */
+LESSONS.push({
+  title:"Tuples", emoji:"📌",
+  lead:"A tuple stores values in order. Like a list, it can contain several items; unlike a list, it is immutable.",
+  keys:[["( )","Create tuples with parentheses."],["Immutable","Items cannot be reassigned after creation."],["Unpacking","Assign tuple values to several variables at once."]],
+  examples:[
+    {title:"Create and access tuples",desc:"Indexing and slicing work much like lists.",
+     code:String.raw`colors = ("red", "green", "blue")
+print(colors)
+print(colors[0], colors[-1])
+print(colors[:2])
+print("green" in colors)
+print("Items:", len(colors)`},
+    {title:"Tuple unpacking",desc:"Split a tuple into named variables.",
+     code:String.raw`person = ("Maya", 15, "Dallas")
+name, age, city = person
+print(name, age, city)
+
+a, b = 5, 9
+a, b = b, a
+print("Swapped:", a, b)`},
+    {title:"Tuple methods and math",desc:"Tuples work with common built-in functions.",
+     code:String.raw`scores = (80, 95, 72, 95, 88)
+print("Total:", sum(scores))
+print("Average:", sum(scores) / len(scores))
+print("Highest:", max(scores))
+print("95 count:", scores.count(95))
+print("72 index:", scores.index(72))`}
+  ],
+  tip:"Tuples are useful for fixed data such as coordinates (x, y) or dates (year, month, day).",
+  challenge:{prompt:"Create a tuple of three cities, unpack it into variables, and print each city.",
+    starter:String.raw`cities = ("Dallas", "Austin", "Houston")
+# unpack and print the three cities
+`,
+    solution:String.raw`cities = ("Dallas", "Austin", "Houston")
+city1, city2, city3 = cities
+print(city1, city2, city3)`}
+});
+LESSONS.push({
+  title:"Sets", emoji:"🧩",
+  lead:"A set stores unique values. It removes duplicates and makes membership checks and group comparisons easy.",
+  keys:[["{ }","Create a set with curly braces."],["Unique","Duplicates are automatically removed."],["Operations","Union, intersection and difference compare groups."]],
+  examples:[
+    {title:"Create and update sets",desc:"Sets are unordered, so output order may vary.",
+     code:String.raw`numbers = {1, 2, 2, 3, 4, 4}
+print(numbers)  # duplicates removed
+numbers.add(5)
+numbers.discard(2)
+print(numbers)
+print("Contains 3?", 3 in numbers)
+print("Unique count:", len(numbers))`},
+    {title:"Set operations",desc:"Compare members across two groups.",
+     code:String.raw`group_a = {"Maya", "Leo", "Zoe"}
+group_b = {"Zoe", "Sam", "Maya"}
+print("Union:", group_a | group_b)
+print("Both:", group_a & group_b)
+print("Only A:", group_a - group_b)
+print("One group only:", group_a ^ group_b)`},
+    {title:"Remove duplicates",desc:"Convert a list to a set to get unique values.",
+     code:String.raw`items = ["red", "blue", "red", "green", "blue"]
+unique_items = set(items)
+print("Unique:", unique_items)
+print("Count:", len(unique_items))
+print("As list:", list(unique_items))`}
+  ],
+  tip:"An empty set is set(), not {}. Empty curly braces create an empty dictionary.",
+  challenge:{prompt:"Print the common numbers in these two sets using intersection.",
+    starter:String.raw`first = {2, 4, 6, 8, 10}
+second = {1, 2, 3, 4, 5}
+# common = ...
+# print(common)
+`,
+    solution:String.raw`first = {2, 4, 6, 8, 10}
+second = {1, 2, 3, 4, 5}
+print(first & second)`}
+});
+LESSONS.push({
+  title:"Errors & Exceptions", emoji:"🛟",
+  lead:"Use try and except to handle unexpected input or operations safely.",
+  keys:[["try","Place code that might fail inside try."],["except","Handle a specific error type."],["finally","Run cleanup code whether an error occurred or not."]],
+  examples:[
+    {title:"Handle number conversion",desc:"Text may not convert into a number.",
+     code:String.raw`value = "42"
+try:
+    number = int(value)
+    print("Number:", number)
+except ValueError:
+    print("Please enter a whole number")`},
+    {title:"Handle division by zero",desc:"Catch an expected error and continue.",
+     code:String.raw`values = [10, 0, 5]
+for value in values:
+    try:
+        print(100 / value)
+    except ZeroDivisionError:
+        print("Cannot divide by zero")`},
+    {title:"try, except, else, finally",desc:"else runs when no error occurs; finally always runs.",
+     code:String.raw`try:
+    result = 12 / 3
+except ZeroDivisionError:
+    print("Division failed")
+else:
+    print("Result:", result)
+finally:
+    print("Finished")`}
+  ],
+  tip:"Prefer specific exception types such as ValueError or ZeroDivisionError instead of a bare except.",
+  challenge:{prompt:"Convert 'hello' to an integer and catch ValueError with a friendly message.",
+    starter:String.raw`text = "hello"
+try:
+    # convert and print
+    pass
+except ValueError:
+    # friendly message
+    pass
+`,
+    solution:String.raw`text = "hello"
+try:
+    print(int(text))
+except ValueError:
+    print("That is not a whole number.")`}
+});
+/* =====================  PYTHON ENGINE  ===================== */
+let pyodide = null, currentOut = null;
+const statusEl = document.getElementById("pyStatus"), statusText = document.getElementById("pyStatusText");
+
+const pyReady = (async () => {
+  try {
+    pyodide = await loadPyodide({
+      stdout: s => { if (currentOut) currentOut.textContent += s + "\n"; },
+      stderr: s => { if (currentOut) currentOut.textContent += s + "\n"; }
+    });
+    statusEl.classList.add("ready"); statusText.textContent = "Python ready";
+  } catch (e) {
+    statusText.textContent = "Python failed to load";
+    throw e;
+  }
+})();
+
+async function runCode(code, outEl, labelEl, btn) {
+  btn.disabled = true; const old = btn.textContent; btn.textContent = "Running…";
+  outEl.className = "out"; outEl.textContent = "";
+  labelEl.className = "out-label";
+  if (!pyodide) { outEl.className = "out muted"; outEl.textContent = "Loading Python for the first time…"; }
+  try { await pyReady; } catch (e) { outEl.className = "out error"; outEl.textContent = "Could not load Python. Check your internet connection and reload."; btn.disabled=false; btn.textContent=old; return; }
+  outEl.className = "out"; outEl.textContent = "";
+  currentOut = outEl;
+  const ns = pyodide.globals.get("dict")();
+  try {
+    await pyodide.runPythonAsync(code, { globals: ns });
+    if (!outEl.textContent) { outEl.className = "out muted"; outEl.textContent = "(program ran with no output — try adding a print())"; }
+    labelEl.classList.add("ok");
+  } catch (e) {
+    const lines = String(e.message).trim().split("\n").filter(l => !/pyodide|\/lib\/python/.test(l));
+    outEl.textContent += (outEl.textContent ? "\n" : "") + lines.join("\n");
+    outEl.className = "out error"; labelEl.classList.add("bad");
+  } finally {
+    ns.destroy(); currentOut = null; btn.disabled = false; btn.textContent = old;
+  }
+}
+
+/* =====================  UI HELPERS  ===================== */
+function el(tag, attrs = {}, html = "") {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (html) e.innerHTML = html;
+  return e;
+}
+function autosize(ta) { ta.style.height = "auto"; ta.style.height = (ta.scrollHeight + 2) + "px"; }
+
+function makeEditor(title, desc, code, extraClass) {
+  const card = el("div", { class: "card" + (extraClass ? " " + extraClass : "") });
+  const head = el("div", { class: "card-head" }, '<div class="dots"><i></i><i></i><i></i></div><span class="card-title"></span>');
+  head.querySelector(".card-title").textContent = title;
+  const btns = el("div", { class: "btns" });
+  const reset = el("button", { class: "ghost", type: "button" }, "Reset");
+  const run = el("button", { class: "run", type: "button" }, "▶ Run");
+  btns.append(reset, run); head.append(btns); card.append(head);
+  if (desc) { const d = el("div", { class: "card-desc" }); d.innerHTML = desc; card.append(d); }
+  const ta = el("textarea", { spellcheck: "false", autocapitalize: "off", autocomplete: "off", "aria-label": title });
+  ta.value = code; card.append(ta);
+  const label = el("div", { class: "out-label" }, "<b></b>Output");
+  const out = el("pre", { class: "out muted" }); out.textContent = "Press ▶ Run (or Ctrl/Cmd + Enter)";
+  card.append(label, out);
+  setTimeout(() => autosize(ta), 0);
+  ta.addEventListener("input", () => autosize(ta));
+  ta.addEventListener("keydown", e => {
+    if (e.key === "Tab") {
+      e.preventDefault();
+      const s = ta.selectionStart, en = ta.selectionEnd;
+      ta.value = ta.value.slice(0, s) + "    " + ta.value.slice(en);
+      ta.selectionStart = ta.selectionEnd = s + 4; autosize(ta);
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run.click(); }
+  });
+  run.addEventListener("click", () => runCode(ta.value, out, label, run));
+  reset.addEventListener("click", () => { ta.value = code; autosize(ta); out.className = "out muted"; out.textContent = "Press ▶ Run (or Ctrl/Cmd + Enter)"; label.className = "out-label"; });
+  return card;
+}
+
+/* progress (kept per browser; falls back to memory) */
+let done = new Set();
+let quizComplete = false;
+try { done = new Set(JSON.parse(localStorage.getItem("pylearn-done") || "[]")); } catch (e) {}
+try { quizComplete = localStorage.getItem("pylearn-quiz-done") === "true"; } catch (e) {}
+function saveDone() { try { localStorage.setItem("pylearn-done", JSON.stringify([...done])); } catch (e) {} }
+function saveQuizDone() { try { localStorage.setItem("pylearn-quiz-done", quizComplete ? "true" : "false"); } catch (e) {} }
+
+function renderNav(active, quizActive = false) {
+  const list = document.getElementById("navList"); list.innerHTML = "";
+  LESSONS.forEach((l, i) => {
+    const a = el("a", { href: "#lesson-" + (i + 1), class: (i === active ? "active " : "") + (done.has(i) ? "done" : "") });
+    a.innerHTML = '<span class="n">' + (done.has(i) && i !== active ? "✓" : i + 1) + '</span><span></span>';
+    a.lastChild.textContent = l.title;
+    list.append(a);
+  });
+  const quizLink = el("a", { href: "#quiz", class: (quizActive ? "active " : "") + (quizComplete ? "done" : "") });
+  quizLink.innerHTML = '<span class="n">' + (quizComplete ? "✓" : "🎯") + '</span><span></span>';
+  quizLink.lastChild.textContent = "Quick Quiz & Certificate";
+  list.append(quizLink);
+  const totalSteps = LESSONS.length + 1;
+  const completedSteps = done.size + (quizComplete ? 1 : 0);
+  document.getElementById("progText").textContent = completedSteps + " / " + totalSteps + " steps";
+  document.getElementById("progBar").style.width = (completedSteps / totalSteps * 100) + "%";
+  document.getElementById("progBar").parentElement.setAttribute("aria-label", "Learning progress " + completedSteps + " of " + totalSteps);
+}
+
+function renderLesson(i) {
+  const L = LESSONS[i], main = document.getElementById("main");
+  main.innerHTML = "";
+  const hero = el("div", { class: "hero" });
+  hero.innerHTML = '<div class="crumb">Lesson ' + (i + 1) + ' of ' + LESSONS.length + '</div><h1><span class="emoji">' + L.emoji + '</span>' + L.title + '</h1><p class="lead">' + L.lead + '</p>';
+  main.append(hero);
+
+  const keys = el("div", { class: "keys" });
+  L.keys.forEach(k => keys.append(el("div", { class: "key" }, "<h3>" + k[0] + "</h3><p>" + k[1] + "</p>")));
+  main.append(keys);
+
+  main.append(el("h2", {}, "Try it yourself"));
+  main.append(el("p", {}, "These examples are <b>live</b>. Edit the code, press <b>Run</b>, and see what happens. You can't break anything!"));
+  L.examples.forEach((ex, n) => {
+    main.append(makeEditor("Example " + (i + 1) + "." + (n + 1) + " — " + ex.title, ex.desc, ex.code));
+    const hint = el("div", { class: "practice-hint" },
+      '<span class="hint-label">✏️ Practice:</span><span>Change a value, word, or number in this example—try changing <code>2026</code> to <code>2027</code>—then click <b>Run</b> again. Predict the output before you run it!</span>');
+    main.append(hint);
+  });
+
+  if (L.tip) main.append(el("div", { class: "tip" }, "<span>💡</span><div>" + L.tip + "</div>"));
+
+  const ch = el("div", { class: "challenge" });
+  const inner = el("div", { class: "challenge-in" });
+  inner.append(el("h2", {}, 'Your turn <span class="tag">Challenge</span>'));
+  inner.append(el("p", {}, L.challenge.prompt));
+  inner.append(el("div", { class: "practice-hint" },
+    '<span class="hint-label">✏️ Practice:</span><span>Try changing one part of your code or test it with a different value. Run it again and compare the result. Make a small change, learn from the output, and keep experimenting!</span>'));
+  inner.append(makeEditor("Challenge " + (i + 1), "", L.challenge.starter));
+  const det = el("details", {}, "<summary>Stuck? Show a solution</summary><pre></pre>");
+  det.querySelector("pre").textContent = L.challenge.solution;
+  inner.append(det); ch.append(inner); main.append(ch);
+
+  const pager = el("div", { class: "pager" });
+  const prev = el("button", { class: "ghost", type: "button" }, "← Previous");
+  prev.disabled = i === 0; prev.style.opacity = i === 0 ? ".3" : "1";
+  prev.onclick = () => go(i - 1);
+  const comp = el("button", { class: "complete" + (done.has(i) ? " is" : ""), type: "button" }, done.has(i) ? "✓ Completed" : "Mark as complete");
+  comp.onclick = () => { done.has(i) ? done.delete(i) : done.add(i); saveDone(); renderNav(i); comp.className = "complete" + (done.has(i) ? " is" : ""); comp.textContent = done.has(i) ? "✓ Completed" : "Mark as complete"; };
+  const next = el("button", { class: "next", type: "button" }, i === LESSONS.length - 1 ? "🎉 All done!" : "Next lesson →");
+  next.onclick = () => { if (i < LESSONS.length - 1) { done.add(i); saveDone(); go(i + 1); } else { done.add(i); saveDone(); renderNav(i); next.textContent = "🎓 You finished Python Basics!"; } };
+  pager.append(prev, comp, next); main.append(pager);
+
+  renderNav(i);
+  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+  document.title = "Lesson " + (i + 1) + ": " + L.title + " — PyLearn";
+}
+
+
+const QUIZ = [
+  {q:"Which type keeps items in order and can be changed?", choices:["tuple","list","set","string"], answer:1, why:"A list is ordered and mutable, so you can update its items."},
+  {q:"What does a set automatically remove?", choices:["All numbers","Duplicate values","Strings","Variables"], answer:1, why:"Sets store unique values, so duplicates are removed."},
+  {q:"What is the result of 3 ** 2 in Python?", choices:["6","9","8","32"], answer:1, why:"The ** operator means exponentiation: 3 squared is 9."},
+  {q:"Which keyword starts a function definition?", choices:["func","function","def","make"], answer:2, why:"Python uses def to define a function."},
+  {q:"Which block handles a matching error?", choices:["except","repeat","catcher","error"], answer:0, why:"A matching except block handles the exception raised in try."}
+];
+
+function renderQuiz() {
+  const main = document.getElementById("main");
+  main.innerHTML = "";
+  renderNav(-1, true);
+  const hero = el("div", {class:"hero"});
+  hero.innerHTML = '<div class="crumb">Bonus activity · 5 questions</div><h1>🎯 Python Quick Quiz</h1><p class="lead">A tiny knowledge check, then your very own fun certificate. No pressure—try it, learn, and celebrate!</p>';
+  main.append(hero);
+  const quiz = el("section", {class:"quiz-panel"});
+  QUIZ.forEach((item, idx) => {
+    const block = el("fieldset", {class:"quiz-question"});
+    block.append(el("legend", {}, (idx+1)+". "+item.q));
+    item.choices.forEach((choice, j) => {
+      const label = el("label", {class:"quiz-choice"});
+      const radio = el("input", {type:"radio", name:"quiz-q"+idx, value:String(j)});
+      label.append(radio, document.createTextNode(choice));
+      block.append(label);
+    });
+    quiz.append(block);
+  });
+  const submit = el("button", {class:"run quiz-submit", type:"button"}, "Check answers & make my certificate");
+  const results = el("div", {class:"quiz-results", id:"quizResults"});
+  results.hidden = true;
+  quiz.append(submit, results);
+  main.append(quiz);
+
+  const cert = el("section", {class:"certificate", id:"certificate", hidden:true});
+  cert.innerHTML = '<div class="cert-kicker">PY LEARN · CERTIFICATE OF FUN</div><div class="cert-star">✦ ✦ ✦</div><h2>Certificate of Python Practice</h2><p>This cheerful certificate is awarded to</p><input class="cert-name" id="certName" placeholder="Your name" maxlength="60" aria-label="Name for certificate"><p>for showing curiosity, trying code, and completing the PyLearn quick quiz.</p><div class="cert-score" id="certScore"></div><p class="cert-date" id="certDate"></p><div class="cert-footer">Keep experimenting. Every coder starts somewhere! 🐍</div><button class="run print-cert" id="printCert" type="button">🖨️ Print / Save as PDF</button>';
+  main.append(cert);
+
+  submit.addEventListener("click", () => {
+    let score = 0, answered = 0;
+    const feedback = [];
+    QUIZ.forEach((item, idx) => {
+      const selected = quiz.querySelector('input[name="quiz-q'+idx+'"]:checked');
+      if (selected) answered++;
+      const correct = selected && Number(selected.value) === item.answer;
+      if (correct) score++;
+      feedback.push('<div class="quiz-feedback '+(correct?'right':'review')+'"><b>Q'+(idx+1)+': '+(correct?'Nice!':'Review')+'</b> '+item.why+'</div>');
+    });
+    results.hidden = false;
+    results.innerHTML = '<h3>Your score: '+score+' / '+QUIZ.length+'</h3><p>You answered '+answered+' of '+QUIZ.length+'. '+(score>=4?'Python star energy!':'Good practice—read the notes and try again!')+'</p>'+feedback.join("");
+    cert.hidden = false;
+    document.getElementById("certScore").textContent = "Quick quiz score: "+score+" / "+QUIZ.length+" · "+(score>=4?"Python Spark!":"Practice Explorer");
+    document.getElementById("certDate").textContent = "Awarded "+new Date().toLocaleDateString();
+    quizComplete = true; saveQuizDone(); renderNav(-1, true);
+    cert.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+  document.getElementById("printCert").addEventListener("click", () => window.print());
+}
+
+function go(i) { location.hash = "lesson-" + (i + 1); }
+function route() {
+  if (location.hash === "#quiz") {
+    renderQuiz();
+    document.getElementById("nav").classList.remove("open");
+    return;
+  }
+  const m = /^#lesson-(\d+)$/.exec(location.hash);
+  let i = m ? parseInt(m[1], 10) - 1 : 0;
+  if (!(i >= 0 && i < LESSONS.length)) i = 0;
+  renderLesson(i);
+  document.getElementById("nav").classList.remove("open");
+}
+window.addEventListener("hashchange", route);
+
+// Theme preference: dark is the original default; remember the user's choice.
+const themeBtn = document.getElementById("themeBtn");
+function applyTheme(theme) {
+  document.body.dataset.theme = theme;
+  themeBtn.textContent = theme === "light" ? "🌙 Dark" : "☀️ Light";
+  themeBtn.setAttribute("aria-label", theme === "light" ? "Switch to dark theme" : "Switch to light theme");
+  try { localStorage.setItem("pylearn-theme", theme); } catch (e) {}
+}
+let savedTheme = "dark";
+try { savedTheme = localStorage.getItem("pylearn-theme") || "dark"; } catch (e) {}
+applyTheme(savedTheme);
+themeBtn.addEventListener("click", () => applyTheme(document.body.dataset.theme === "light" ? "dark" : "light"));
+
+document.getElementById("menuBtn").onclick = () => document.getElementById("nav").classList.toggle("open");
+route();
+</script>
+</body>
+</html>
