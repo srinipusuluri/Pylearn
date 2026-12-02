@@ -219,6 +219,7 @@ print("done!")
 
 print("Line one\nLine two")   # \n means new line`}
   ],
+  images:[["Python in One Image","images/python-in-one-image.png"],["Python Packages: Key Libraries and Their Uses","images/python-packages.png"]],
   tip:"Python is picky about quotes and brackets. Every opening <code>(</code> needs a closing <code>)</code>.",
   challenge:{
     prompt:"Print your name on the first line and your favorite food on the second line.",
@@ -1372,6 +1373,16 @@ function renderLesson(i) {
   const hero = el("div", { class: "hero" });
   hero.innerHTML = '<div class="crumb">Lesson ' + (i + 1) + ' of ' + LESSONS.length + '</div><h1><span class="emoji">' + L.emoji + '</span>' + L.title + '</h1><p class="lead">' + L.lead + '</p>';
   main.append(hero);
+
+  if (L.images) {
+    main.append(el("h2", {}, "Cheat sheets"));
+    L.images.forEach(im => {
+      const a = el("a", { href: im[1], target: "_blank", rel: "noopener", title: "Open full size" });
+      const img = el("img", { src: im[1], alt: im[0], loading: "lazy" });
+      img.style.cssText = "width:100%;height:auto;border-radius:12px;border:1px solid var(--border);margin:6px 0 16px;display:block";
+      a.append(img); main.append(a);
+    });
+  }
 
   const keys = el("div", { class: "keys" });
   L.keys.forEach(k => keys.append(el("div", { class: "key" }, "<h3>" + k[0] + "</h3><p>" + k[1] + "</p>")));
