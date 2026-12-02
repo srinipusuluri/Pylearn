@@ -198,15 +198,23 @@ const LESSONS = [
   examples:[
     {title:"Your first program", desc:"Press Run to see what each line prints. Then change the text and run again!",
      code:String.raw`# This is a comment - Python ignores it
+# Show the text Hello, World! on the screen
 print("Hello, World!")
+# Text can include emojis too
 print("Welcome to Python 🐍")
+# Numbers do not need quotes - this prints 2026
 print(2026)
+# Python does the math first (3 + 4), then prints 7
 print(3 + 4)`},
     {title:"print() superpowers", desc:"print() can take extra options: sep changes the separator, end changes what comes at the end.",
-     code:String.raw`print("A", "B", "C")
+     code:String.raw`# Several values are printed with a space between them
+print("A", "B", "C")
+# sep="-" puts a dash between values instead of a space
 print("A", "B", "C", sep="-")
 
+# end="..." replaces the usual new line, so the next print continues on the same line
 print("Loading", end="...")
+# Continues on the same line: Loading...done!
 print("done!")
 
 print("Line one\nLine two")   # \n means new line`}
@@ -217,7 +225,9 @@ print("Line one\nLine two")   # \n means new line`}
     starter:String.raw`# Line 1: print your name
 # Line 2: print your favorite food
 `,
-    solution:String.raw`print("My name is Maya")
+    solution:String.raw`# Line 1: print your name
+print("My name is Maya")
+# Line 2: print your favorite food
 print("My favorite food is pizza")`
   }
 },
@@ -231,29 +241,47 @@ print("My favorite food is pizza")`
   ],
   examples:[
     {title:"Creating variables", desc:"Four different kinds of values stored in four variables.",
-     code:String.raw`name = "Maya"
+     code:String.raw`# Store text (a string) in the variable name
+name = "Maya"
+# Store a whole number (an int) in age
 age = 15
+# Store a decimal number (a float) in height
 height = 1.62
+# Store a True/False value (a boolean)
 is_student = True
 
+# Print the value stored in name
 print(name)
+# Print a label followed by the value of age
 print("Age:", age)
+# f-string: the {variables} are replaced by their values
 print(f"{name} is {age} years old and {height} m tall.")
+# Print the True/False value
 print("Student?", is_student)`},
     {title:"Changing variables", desc:"Variables can change. You can even swap two of them in one line!",
-     code:String.raw`score = 10
+     code:String.raw`# Start the score at 10
+score = 10
+# Show the score before changing it
 print("Before:", score)
+# Take the current score, add 5, store it back (now 15)
 score = score + 5
 score += 5          # shortcut for score = score + 5
+# Show the score after both additions (20)
 print("After:", score)
 
+# Assign two variables on one line: a is 1, b is 2
 a, b = 1, 2
 a, b = b, a         # swap!
+# After the swap: a = 2, b = 1
 print("a =", a, "b =", b)
 
+# type() shows the kind of data: <class 'int'>
 print(type(score))
+# Text is a str
 print(type("hi"))
+# Decimal numbers are float
 print(type(3.14))
+# True/False values are bool
 print(type(True))`}
   ],
   tip:"Good names make code readable: <code>player_score</code> is better than <code>x</code>. Use lowercase and underscores.",
@@ -264,8 +292,11 @@ population = 0
 
 # print a sentence like: Tokyo has about 14 million people.
 `,
-    solution:String.raw`city = "Tokyo"
+    solution:String.raw`# Store the city name
+city = "Tokyo"
+# Store the population in millions
 population = 14
+# Use an f-string to build the sentence from the variables
 print(f"{city} has about {population} million people.")`
   }
 },
@@ -287,15 +318,23 @@ print(7 // 2)   # floor division  -> 3
 print(7 % 2)    # remainder       -> 1
 print(2 ** 5)   # power           -> 32`},
     {title:"Handy math tools", desc:"Python includes a math module with many useful functions.",
-     code:String.raw`import math
+     code:String.raw`# Load Python's built-in math module
+import math
 
+# round() to 2 decimal places -> 3.14
 print(round(3.14159, 2))
+# abs() gives the absolute value (no minus sign) -> 12
 print(abs(-12))
+# Largest and smallest value -> 9 3
 print(max(3, 9, 5), min(3, 9, 5))
+# Square root from the math module -> 12.0
 print(math.sqrt(144))
 
+# Radius of the circle
 radius = 5
+# Area formula: pi x radius squared
 area = math.pi * radius ** 2
+# :.2f shows the number with 2 decimal places
 print(f"Area of circle: {area:.2f}")`}
   ],
   tip:"Python follows the same order of operations as maths class: brackets first, then powers, then × ÷, then + −.",
@@ -305,8 +344,11 @@ print(f"Area of circle: {area:.2f}")`}
 # celsius = ...
 # print(...)
 `,
-    solution:String.raw`fahrenheit = 100
+    solution:String.raw`# Temperature in Fahrenheit
+fahrenheit = 100
+# Convert using the formula (F - 32) x 5 / 9
 celsius = (fahrenheit - 32) * 5 / 9
+# Show the result with 1 decimal place
 print(f"{fahrenheit}°F = {celsius:.1f}°C")`
   }
 },
@@ -320,26 +362,40 @@ print(f"{fahrenheit}°F = {celsius:.1f}°C")`
   ],
   examples:[
     {title:"Indexing & slicing", desc:"Python counts positions starting from 0.",
-     code:String.raw`word = "Python"
+     code:String.raw`# Store the word to work with
+word = "Python"
+# .upper() returns the text in capital letters -> PYTHON
 print(word.upper())
+# .lower() returns the text in small letters -> python
 print(word.lower())
+# len() counts the characters -> 6
 print(len(word))
 print(word[0])      # P
 print(word[-1])     # n
 print(word[0:3])    # Pyt
 print(word[2:])     # thon`},
     {title:"String methods", desc:"Clean up messy text and split it into pieces.",
-     code:String.raw`sentence = "  python is fun  "
+     code:String.raw`# A string with extra spaces at both ends
+sentence = "  python is fun  "
+# .strip() removes spaces from the start and end
 clean = sentence.strip()
+# Print the cleaned text
 print(clean)
+# .replace() swaps one piece of text for another (original is unchanged)
 print(clean.replace("fun", "awesome"))
 
+# .split(" ") cuts the text at each space into a list of words
 words = clean.split(" ")
+# Print the list of words
 print(words)
+# .join() glues the words together with a dash between them
 print("-".join(words))
+# "in" checks if the text appears inside the string -> True
 print("fun" in clean)
 
+# A decimal number
 price = 4.5
+# Format the price with 2 decimal places -> 4.50
 print(f"Price: {price:.2f} USD")`}
   ],
   tip:"Strings are <b>immutable</b>: methods like <code>.upper()</code> give you a new string, they don't change the original.",
@@ -350,8 +406,11 @@ print(f"Price: {price:.2f} USD")`}
 # print(reverse)
 # print(word == reverse)
 `,
-    solution:String.raw`word = "level"
+    solution:String.raw`# The word to test
+word = "level"
+# [::-1] steps backwards through the string, reversing it
 reverse = word[::-1]
+# Print the reversed word
 print(reverse)
 print(word == reverse)   # True`
   }
@@ -366,26 +425,42 @@ print(word == reverse)   # True`
   ],
   examples:[
     {title:"Creating and changing a list", desc:"Lists can grow and shrink while your program runs.",
-     code:String.raw`fruits = ["apple", "banana", "cherry"]
+     code:String.raw`# Create a list with three items
+fruits = ["apple", "banana", "cherry"]
+# Print the whole list
 print(fruits)
+# Index 0 is the first item -> apple
 print(fruits[0])
 
+# .append() adds an item to the end of the list
 fruits.append("mango")
+# .remove() deletes the first matching item
 fruits.remove("banana")
+# Print the whole list
 print(fruits)
+# Count how many items are in the list
 print(len(fruits))
 
+# .sort() puts the list in alphabetical order (changes the list itself)
 fruits.sort()
+# Print the whole list
 print(fruits)`},
     {title:"Slicing and comprehensions", desc:"Do math on lists and filter them.",
-     code:String.raw`numbers = [4, 8, 15, 16, 23, 42]
+     code:String.raw`# A list of numbers
+numbers = [4, 8, 15, 16, 23, 42]
+# Slice: items from index 1 up to (not including) 4 -> [8, 15, 16]
 print(numbers[1:4])
+# Total, smallest and largest values
 print(sum(numbers), min(numbers), max(numbers))
 
+# List comprehension: build a new list by squaring each number
 squares = [n * n for n in numbers]
+# Print the list of squares
 print(squares)
 
+# Keep only the numbers whose remainder when divided by 2 is 0 (even)
 evens = [n for n in numbers if n % 2 == 0]
+# Print the even numbers
 print(evens)`}
   ],
   tip:"Lists can mix types: <code>[\"Maya\", 15, True]</code> is valid, but keeping one type per list is easier to work with.",
@@ -395,8 +470,11 @@ print(evens)`}
 # average = ...
 # print(f"Average: {average:.1f}")
 `,
-    solution:String.raw`scores = [88, 92, 79, 95, 61]
+    solution:String.raw`# List of test scores
+scores = [88, 92, 79, 95, 61]
+# Average = total of all scores divided by how many there are
 average = sum(scores) / len(scores)
+# Show the average with 1 decimal place
 print(f"Average: {average:.1f}")`
   }
 },
@@ -410,31 +488,51 @@ print(f"Average: {average:.1f}")`
   ],
   examples:[
     {title:"if, elif, else", desc:"Change age and run again to see another branch.",
-     code:String.raw`age = 16
+     code:String.raw`# Change this number and run again to see another branch
+age = 16
 
+# Check the first condition: 18 or older?
 if age >= 18:
+    # Runs only if age is 18 or more
     print("You can vote!")
+# Otherwise, check this condition: 13 or older?
 elif age >= 13:
+    # Runs only if age is 13 to 17
     print("You are a teenager.")
+# Otherwise (none of the conditions above were true)
 else:
+    # Runs only if age is below 13
     print("You are a kid.")`},
     {title:"Combining conditions", desc:"Use and / or / not, and the handy 'in' keyword.",
-     code:String.raw`temperature = 28
+     code:String.raw`# Temperature in degrees
+temperature = 28
+# True/False: is it sunny?
 is_sunny = True
 
+# "and" needs BOTH conditions to be True
 if temperature > 25 and is_sunny:
+    # Runs only when it is warm AND sunny
     print("Beach day! 🏖️")
 
+# "not" flips True to False and False to True
 if not is_sunny:
+    # Runs only when is_sunny is False
     print("Stay inside")
 
+# The number to check
 number = 7
+# % gives the remainder; remainder 0 when dividing by 2 means even
 if number % 2 == 0:
+    # Runs for even numbers
     print(number, "is even")
+# Otherwise (none of the conditions above were true)
 else:
+    # Runs for odd numbers
     print(number, "is odd")
 
+# A list of colors
 colors = ["red", "green"]
+# Is "red" an item in the list? -> True
 print("red" in colors)`}
   ],
   tip:"<code>=</code> stores a value. <code>==</code> asks “are these equal?”. Mixing them up is the #1 beginner bug!",
@@ -444,15 +542,24 @@ print("red" in colors)`}
 
 # write your if / elif / else here
 `,
-    solution:String.raw`score = 85
+    solution:String.raw`# The score to convert into a letter
+score = 85
 
+# 90 or more
 if score >= 90:
+    # Grade A
     print("A")
+# 80 to 89
 elif score >= 80:
+    # Grade B
     print("B")
+# 70 to 79
 elif score >= 70:
+    # Grade C
     print("C")
+# Otherwise (none of the conditions above were true)
 else:
+    # Anything below 70
     print("Keep trying")`
   }
 },
@@ -466,26 +573,41 @@ else:
   ],
   examples:[
     {title:"for loops", desc:"Loop over numbers and over a list.",
-     code:String.raw`for i in range(5):
+     code:String.raw`# range(5) gives 0, 1, 2, 3, 4 - the loop body runs once for each
+for i in range(5):
+    # i holds the current number on each pass
     print("Count:", i)
 
+# Loop over each item in the list; fruit holds the current item
 for fruit in ["apple", "banana", "cherry"]:
+    # Runs once per fruit
     print("I like", fruit)`},
     {title:"while, break, continue", desc:"Count down, skip a number, stop early, and print a times table.",
-     code:String.raw`n = 5
+     code:String.raw`# Start the countdown at 5
+n = 5
+# Keep repeating as long as n is greater than 0
 while n > 0:
+    # Show the current value of n
     print(n)
+    # Subtract 1 from n (shortcut for n = n - 1) so the loop eventually ends
     n -= 1
+# Runs once, after the loop has finished
 print("Liftoff! 🚀")
 
+# range(1, 11) gives 1 to 10
 for i in range(1, 11):
+    # Is i exactly 3?
     if i == 3:
         continue      # skip 3
+    # Is i exactly 6?
     if i == 6:
         break         # stop at 6
+    # Print i (3 is skipped, and the loop stops before 6)
     print("i =", i)
 
+# range(1, 6) gives 1 to 5
 for i in range(1, 6):
+    # Print one line of the 7 times table
     print(f"7 x {i} = {7 * i}")`}
   ],
   tip:"Careful with <code>while</code>: if the condition never becomes false, the loop runs forever and freezes the page!",
@@ -494,14 +616,23 @@ for i in range(1, 6):
     starter:String.raw`for number in range(1, 16):
     pass   # replace this line with your code
 `,
-    solution:String.raw`for number in range(1, 16):
+    solution:String.raw`# Go through the numbers 1 to 15
+for number in range(1, 16):
+    # Divisible by both 3 and 5 (check this first!)
     if number % 15 == 0:
+        # Divisible by 3 and 5
         print("FizzBuzz")
+    # Divisible by 3 only
     elif number % 3 == 0:
+        # Divisible by 3
         print("Fizz")
+    # Divisible by 5 only
     elif number % 5 == 0:
+        # Divisible by 5
         print("Buzz")
+    # Otherwise (none of the conditions above were true)
     else:
+        # Print the number (only non-multiples reach here)
         print(number)`
   }
 },
@@ -515,32 +646,50 @@ for i in range(1, 6):
   ],
   examples:[
     {title:"Your first functions", desc:"Define first, then call.",
-     code:String.raw`def greet(name):
+     code:String.raw`# Define a function named greet that takes one input, name
+def greet(name):
+    # Send the greeting text back to whoever called the function
     return f"Hello, {name}!"
 
+# Call greet with "Maya" and print what it returns
 print(greet("Maya"))
+# Call it again with a different name
 print(greet("Leo"))
 
+# Define a function with two inputs
 def add(a, b):
+    # Send back the sum
     return a + b
 
+# Call add and store the returned value (7) in result
 result = add(3, 4)
+# Print the result
 print("3 + 4 =", result)`},
     {title:"Defaults, multiple returns, lambda", desc:"More tricks to make functions flexible.",
-     code:String.raw`def power(base, exp=2):
+     code:String.raw`# exp=2 is a default value, used when no second argument is given
+def power(base, exp=2):
+    # Raise base to the power exp
     return base ** exp
 
 print(power(5))        # uses default exp=2
+# Overrides the default -> 2 to the power 10 = 1024
 print(power(2, 10))
 
+# A function that returns two values
 def min_max(items):
+    # Return the smallest and largest as a pair (tuple)
     return min(items), max(items)
 
+# Unpack the two returned values into low and high
 low, high = min_max([5, 2, 9, 1])
+# Prints 1 9
 print(low, high)
 
+# lambda: a tiny one-line function that doubles its input
 double = lambda x: x * 2
+# Call the lambda -> 42
 print(double(21))
+# map() applies double to every item; list() collects the results -> [2, 4, 6]
 print(list(map(double, [1, 2, 3])))`}
   ],
   tip:"If a function has no <code>return</code>, it gives back <code>None</code>. Remember to return your answer!",
@@ -551,7 +700,9 @@ print(list(map(double, [1, 2, 3])))`}
 
 print(rectangle_area(4, 5))
 `,
-    solution:String.raw`def rectangle_area(width, height):
+    solution:String.raw`# Define a function with two inputs
+def rectangle_area(width, height):
+    # Area = width x height
     return width * height
 
 print(rectangle_area(4, 5))   # 20`
@@ -567,25 +718,40 @@ print(rectangle_area(4, 5))   # 20`
   ],
   examples:[
     {title:"Creating and using a dictionary", desc:"Read, change, add and loop through a dictionary.",
-     code:String.raw`student = {"name": "Maya", "age": 15, "grade": "10th"}
+     code:String.raw`# Create a dictionary of key: value pairs
+student = {"name": "Maya", "age": 15, "grade": "10th"}
 
+# Look up a value using its key -> Maya
 print(student["name"])
+# Change the value stored under an existing key
 student["age"] = 16
+# Assigning to a new key adds a new pair
 student["city"] = "Dallas"
+# Print the whole dictionary
 print(student)
 
+# .items() gives each key and value pair to loop over
 for key, value in student.items():
+    # Print one pair per line
     print(key, "->", value)
 
+# Number of key-value pairs
 print(len(student))`},
     {title:"Counting with a dictionary", desc:"A classic trick: count how many times each word appears.",
-     code:String.raw`prices = {"apple": 1.2, "banana": 0.5, "cherry": 3.0}
+     code:String.raw`# Dictionary of fruit prices
+prices = {"apple": 1.2, "banana": 0.5, "cherry": 3.0}
+# .get() returns the default ("not sold") if the key is missing, instead of crashing
 print(prices.get("mango", "not sold"))
 
+# The text to analyse
 text = "to be or not to be"
+# Start with an empty dictionary
 counts = {}
+# .split() breaks the text into words; loop over each word
 for word in text.split():
+    # Get the current count (0 if new), add 1, store it back
     counts[word] = counts.get(word, 0) + 1
+# Print how many times each item appeared
 print(counts)`}
   ],
   tip:"Keys must be unique and unchangeable (strings and numbers work great). Values can be anything, even lists or other dictionaries.",
@@ -598,10 +764,14 @@ counts = {}
 
 print(counts)
 `,
-    solution:String.raw`word = "banana"
+    solution:String.raw`# The word whose letters we count
+word = "banana"
+# Start with an empty dictionary
 counts = {}
 
+# Loop over each letter in the word
 for letter in word:
+    # Get the current count (0 if new), add 1, store it back
     counts[letter] = counts.get(letter, 0) + 1
 
 print(counts)   # {'b': 1, 'a': 3, 'n': 2}`
@@ -617,44 +787,72 @@ print(counts)   # {'b': 1, 'a': 3, 'n': 2}`
   ],
   examples:[
     {title:"Student report card", desc:"Calculate each student's average and grade, then find the top student.",
-     code:String.raw`students = {
+     code:String.raw`# Dictionary: each student name maps to a list of scores
+students = {
     "Maya": [88, 92, 95],
     "Leo":  [72, 65, 80],
     "Zoe":  [100, 98, 94],
 }
 
+# Turn an average into a letter grade
 def letter(avg):
+    # 90 or above?
     if avg >= 90:
+        # 90 or above
         return "A"
+    # 80 to 89
     elif avg >= 80:
+        # Grade B
         return "B"
+    # 70 to 79
     elif avg >= 70:
+        # Grade C
         return "C"
+    # Everything below 70
     return "D"
 
+# Print a heading
 print("=== REPORT CARD ===")
+# Loop over each student name and their list of scores
 for name, scores in students.items():
+    # Average = total divided by number of scores
     avg = sum(scores) / len(scores)
+    # Formatted row: name padded to 6 characters, average with 1 decimal, letter grade from our function
     print(f"{name:<6} avg {avg:5.1f}  grade {letter(avg)}")
 
+# Find the student whose total score is highest
 best = max(students, key=lambda n: sum(students[n]))
+# Print the winner
 print("Top student:", best)`},
     {title:"Number guessing game", desc:"The computer picks a secret number. Our 'player' keeps guessing until they win.",
-     code:String.raw`import random
+     code:String.raw`# Load the random module
+import random
 
 random.seed(7)                 # makes the game repeatable
+# Pick a random whole number from 1 to 20
 secret = random.randint(1, 20)
+# The player's guesses (the last one is always right)
 guesses = [10, 15, 5, 8, secret]
+# Count how many guesses were made
 tries = 0
 
+# Go through the guesses one at a time
 for g in guesses:
+    # Add one to the number of tries
     tries += 1
+    # Guess is smaller than the secret
     if g < secret:
+        # Tell the player to guess higher
         print(g, "is too low")
+    # Guess is bigger than the secret
     elif g > secret:
+        # Tell the player to guess lower
         print(g, "is too high")
+    # Otherwise (none of the conditions above were true)
     else:
+        # Correct guess - show how many tries it took
         print(g, "is correct! 🎉 Tries:", tries)
+        # Stop the loop, the game is won
         break`}
   ],
   tip:"You finished the basics! Ask for more lessons: file handling, classes, error handling, modules, data with pandas, and more.",
@@ -669,17 +867,23 @@ for g in guesses:
 
 # collect all scores, then print the class average
 `,
-    solution:String.raw`students = {
+    solution:String.raw`# Dictionary: each student name maps to a list of scores
+students = {
     "Maya": [88, 92, 95],
     "Leo":  [72, 65, 80],
 }
 
+# Add a new student with their scores
 students["Sam"] = [90, 85, 77]
 
+# Empty list to collect every score
 all_scores = []
+# .values() gives each student's list of scores
 for scores in students.values():
+    # Add this student's scores to the big list
     all_scores += scores
 
+# Average of all scores, 1 decimal place
 print(f"Class average: {sum(all_scores) / len(all_scores):.1f}")`
   }
 }
@@ -693,26 +897,44 @@ LESSONS.push({
   keys:[["( )","Create tuples with parentheses."],["Immutable","Items cannot be reassigned after creation."],["Unpacking","Assign tuple values to several variables at once."]],
   examples:[
     {title:"Create and access tuples",desc:"Indexing and slicing work much like lists.",
-     code:String.raw`colors = ("red", "green", "blue")
+     code:String.raw`# Create a tuple (round brackets) - it cannot be changed later
+colors = ("red", "green", "blue")
+# Print the whole collection
 print(colors)
+# First item and last item -> red blue
 print(colors[0], colors[-1])
+# Slice: the first two items
 print(colors[:2])
+# Membership check -> True
 print("green" in colors)
-print("Items:", len(colors)`},
+# Count the items -> 3
+print("Items:", len(colors))`},
     {title:"Tuple unpacking",desc:"Split a tuple into named variables.",
-     code:String.raw`person = ("Maya", 15, "Dallas")
+     code:String.raw`# A tuple holding different kinds of data
+person = ("Maya", 15, "Dallas")
+# Unpacking: each variable gets one item, in order
 name, age, city = person
+# Print the three variables
 print(name, age, city)
 
+# Two variables set in one line
 a, b = 5, 9
+# Swap the two values in one step
 a, b = b, a
+# Now a is 9 and b is 5
 print("Swapped:", a, b)`},
     {title:"Tuple methods and math",desc:"Tuples work with common built-in functions.",
-     code:String.raw`scores = (80, 95, 72, 95, 88)
+     code:String.raw`# A tuple of scores
+scores = (80, 95, 72, 95, 88)
+# Add all the scores
 print("Total:", sum(scores))
+# Total divided by how many
 print("Average:", sum(scores) / len(scores))
+# Largest score
 print("Highest:", max(scores))
+# .count() says how many times 95 appears -> 2
 print("95 count:", scores.count(95))
+# .index() gives the position of the first 72 -> 2
 print("72 index:", scores.index(72))`}
   ],
   tip:"Tuples are useful for fixed data such as coordinates (x, y) or dates (year, month, day).",
@@ -720,8 +942,11 @@ print("72 index:", scores.index(72))`}
     starter:String.raw`cities = ("Dallas", "Austin", "Houston")
 # unpack and print the three cities
 `,
-    solution:String.raw`cities = ("Dallas", "Austin", "Houston")
+    solution:String.raw`# A tuple of three cities
+cities = ("Dallas", "Austin", "Houston")
+# Unpack the tuple into three variables
 city1, city2, city3 = cities
+# Print each city
 print(city1, city2, city3)`}
 });
 LESSONS.push({
@@ -730,25 +955,42 @@ LESSONS.push({
   keys:[["{ }","Create a set with curly braces."],["Unique","Duplicates are automatically removed."],["Operations","Union, intersection and difference compare groups."]],
   examples:[
     {title:"Create and update sets",desc:"Sets are unordered, so output order may vary.",
-     code:String.raw`numbers = {1, 2, 2, 3, 4, 4}
+     code:String.raw`# Create a set (curly brackets) - duplicates are dropped automatically
+numbers = {1, 2, 2, 3, 4, 4}
 print(numbers)  # duplicates removed
+# .add() inserts a new item
 numbers.add(5)
+# .discard() removes an item (no error if it is missing)
 numbers.discard(2)
+# Print the set (order may vary)
 print(numbers)
+# Fast membership check -> True
 print("Contains 3?", 3 in numbers)
+# How many unique items
 print("Unique count:", len(numbers))`},
     {title:"Set operations",desc:"Compare members across two groups.",
-     code:String.raw`group_a = {"Maya", "Leo", "Zoe"}
+     code:String.raw`# First group of names
+group_a = {"Maya", "Leo", "Zoe"}
+# Second group of names
 group_b = {"Zoe", "Sam", "Maya"}
+# | (union): everyone in either group
 print("Union:", group_a | group_b)
+# & (intersection): only people in both groups
 print("Both:", group_a & group_b)
+# - (difference): in group A but not in B
 print("Only A:", group_a - group_b)
+# ^ (symmetric difference): in exactly one of the groups
 print("One group only:", group_a ^ group_b)`},
     {title:"Remove duplicates",desc:"Convert a list to a set to get unique values.",
-     code:String.raw`items = ["red", "blue", "red", "green", "blue"]
+     code:String.raw`# A list with repeated values
+items = ["red", "blue", "red", "green", "blue"]
+# Converting to a set removes duplicates
 unique_items = set(items)
+# Print the unique values
 print("Unique:", unique_items)
+# How many unique values
 print("Count:", len(unique_items))
+# Convert back to a list if you need one
 print("As list:", list(unique_items))`}
   ],
   tip:"An empty set is set(), not {}. Empty curly braces create an empty dictionary.",
@@ -758,8 +1000,11 @@ second = {1, 2, 3, 4, 5}
 # common = ...
 # print(common)
 `,
-    solution:String.raw`first = {2, 4, 6, 8, 10}
+    solution:String.raw`# First set
+first = {2, 4, 6, 8, 10}
+# Second set
 second = {1, 2, 3, 4, 5}
+# & finds the numbers present in both sets -> {2, 4}
 print(first & second)`}
 });
 LESSONS.push({
@@ -768,27 +1013,47 @@ LESSONS.push({
   keys:[["try","Place code that might fail inside try."],["except","Handle a specific error type."],["finally","Run cleanup code whether an error occurred or not."]],
   examples:[
     {title:"Handle number conversion",desc:"Text may not convert into a number.",
-     code:String.raw`value = "42"
+     code:String.raw`# Text that looks like a number
+value = "42"
+# Try the code below; if it fails, jump to except
 try:
+    # Convert the text to a whole number (fails if it is not numeric)
     number = int(value)
+    # Only runs if the conversion worked
     print("Number:", number)
+# Runs only if a ValueError happened
 except ValueError:
+    # Friendly message instead of a crash
     print("Please enter a whole number")`},
     {title:"Handle division by zero",desc:"Catch an expected error and continue.",
-     code:String.raw`values = [10, 0, 5]
+     code:String.raw`# Numbers to divide by (0 will cause an error)
+values = [10, 0, 5]
+# Go through each number
 for value in values:
+    # Try the code below; if it fails, jump to except
     try:
+        # Divide 100 by the number (fails when value is 0)
         print(100 / value)
+    # Runs only when we divide by zero
     except ZeroDivisionError:
+        # Tell the user and carry on with the next number
         print("Cannot divide by zero")`},
     {title:"try, except, else, finally",desc:"else runs when no error occurs; finally always runs.",
-     code:String.raw`try:
+     code:String.raw`# Try the code below; if it fails, jump to except
+try:
+    # This division works fine
     result = 12 / 3
+# Runs only when we divide by zero
 except ZeroDivisionError:
+    # Runs only if an error was raised
     print("Division failed")
+# else: runs only when the try block succeeded
 else:
+    # Runs only if no error occurred
     print("Result:", result)
+# Always runs, error or not (good for cleanup)
 finally:
+    # Always printed
     print("Finished")`}
   ],
   tip:"Prefer specific exception types such as ValueError or ZeroDivisionError instead of a bare except.",
@@ -801,10 +1066,15 @@ except ValueError:
     # friendly message
     pass
 `,
-    solution:String.raw`text = "hello"
+    solution:String.raw`# Text that cannot become a number
+text = "hello"
+# Try the code below; if it fails, jump to except
 try:
+    # Fails with ValueError because "hello" is not a number
     print(int(text))
+# Runs only if a ValueError happened
 except ValueError:
+    # Friendly message instead of a crash
     print("That is not a whole number.")`}
 });
 /* =====================  PYTHON ENGINE  ===================== */
