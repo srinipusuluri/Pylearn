@@ -1077,6 +1077,190 @@ except ValueError:
     # Friendly message instead of a crash
     print("That is not a whole number.")`}
 });
+/* =====================  LESSON 14: PYTHON CODE CHALLENGES  ===================== */
+LESSONS.push({
+  title:"Python Challenges", emoji:"🎯",
+  lead:"39 practice topics from the W3Schools Python challenge list. Every editor starts <b>empty</b>: read the task, write your own code, press Run, then open <b>Show solution</b> to compare.",
+  keys:[["Empty editors","Type the code yourself. Reset clears the editor back to empty."],["Show solution","Each topic has a sample answer you can open after trying."],["Compare","Solutions are study notes, so test against the exact challenge wording."]],
+  examples:[
+    {title:"01. Syntax", desc:"Use valid Python statements and indentation.", code:"", solution:String.raw`# Python statements are written one per line
+print('Python is easy to learn')`},
+    {title:"02. Output / Print", desc:"Print text and values to the console.", code:"", solution:String.raw`print('Hello, World!')
+print(5 + 3)`},
+    {title:"03. Comments", desc:"Add comments with #; comments do not execute.", code:"", solution:String.raw`# This is a comment
+print('Comments help explain code')`},
+    {title:"04. Variables", desc:"Create and use variables.", code:"", solution:String.raw`name = 'Alice'
+age = 25
+print(name, age)`},
+    {title:"05. Data Types", desc:"Inspect and convert common data types.", code:"", solution:String.raw`x = 42
+print(type(x))
+print(type('Python'))`},
+    {title:"06. Numbers", desc:"Perform arithmetic with numeric values.", code:"", solution:String.raw`a, b = 12, 5
+print(a + b)
+print(a // b)
+print(a % b)`},
+    {title:"07. Casting", desc:"Convert values with int(), float(), and str().", code:"", solution:String.raw`value = '25'
+number = int(value)
+print(number + 5)`},
+    {title:"08. Strings", desc:"Create, combine, and manipulate strings.", code:"", solution:String.raw`text = 'Python'
+print(text.upper())
+print(text[0:3])`},
+    {title:"09. Booleans", desc:"Evaluate truth values and comparisons.", code:"", solution:String.raw`is_ready = True
+print(10 > 3)
+print(bool(0))`},
+    {title:"10. Operators", desc:"Use arithmetic, comparison, and logical operators.", code:"", solution:String.raw`x, y = 8, 3
+print(x * y)
+print(x > y and y > 0)`},
+    {title:"11. Lists", desc:"Create and modify a list.", code:"", solution:String.raw`items = ['apple', 'banana']
+items.append('cherry')
+print(items[1])`},
+    {title:"12. Tuples", desc:"Store an ordered, immutable collection.", code:"", solution:String.raw`colors = ('red', 'green', 'blue')
+print(colors[0])
+print(len(colors))`},
+    {title:"13. Sets", desc:"Keep unique values in a set.", code:"", solution:String.raw`numbers = {1, 2, 2, 3}
+numbers.add(4)
+print(sorted(numbers))`},
+    {title:"14. Dictionaries", desc:"Store key-value pairs.", code:"", solution:String.raw`person = {'name': 'Sam', 'age': 30}
+person['city'] = 'Dallas'
+print(person['name'])`},
+    {title:"15. If...Else", desc:"Choose a branch based on a condition.", code:"", solution:String.raw`number = 7
+if number % 2 == 0:
+    print('Even')
+else:
+    print('Odd')`},
+    {title:"16. Match", desc:"Select behavior using match/case (Python 3.10+).", code:"", solution:String.raw`day = 2
+match day:
+    case 1: print('Monday')
+    case 2: print('Tuesday')
+    case _: print('Other day')`},
+    {title:"17. While Loops", desc:"Repeat while a condition is true.", code:"", solution:String.raw`count = 1
+while count <= 3:
+    print(count)
+    count += 1`},
+    {title:"18. For Loops", desc:"Iterate over a sequence.", code:"", solution:String.raw`for value in range(1, 4):
+    print(value)`},
+    {title:"19. Functions", desc:"Define and call a function.", code:"", solution:String.raw`def greet(name):
+    return f'Hello, {name}!'
+
+print(greet('Sam'))`},
+    {title:"20. Range", desc:"Generate a sequence of integers.", code:"", solution:String.raw`for n in range(2, 8, 2):
+    print(n)`},
+    {title:"21. Arrays", desc:"Use the array module for typed arrays.", code:"", solution:String.raw`from array import array
+values = array('i', [2, 4, 6])
+values.append(8)
+print(values.tolist())`},
+    {title:"22. Iterators", desc:"Create and consume an iterator.", code:"", solution:String.raw`values = iter([10, 20, 30])
+print(next(values))
+print(next(values))`},
+    {title:"23. Modules", desc:"Import and use a module.", code:"", solution:String.raw`import math
+print(math.sqrt(81))`},
+    {title:"24. Dates", desc:"Work with date and time values.", code:"", solution:String.raw`from datetime import date
+print(date.today().year)`},
+    {title:"25. Math", desc:"Use built-in math functions.", code:"", solution:String.raw`import math
+print(math.ceil(4.2))
+print(math.factorial(5))`},
+    {title:"26. JSON", desc:"Convert between JSON text and Python objects.", code:"", solution:String.raw`import json
+payload = '{"name":"Ada","active":true}'
+data = json.loads(payload)
+print(data['name'])
+print(json.dumps(data))`},
+    {title:"27. RegEx", desc:"Find text using regular expressions.", code:"", solution:String.raw`import re
+text = 'Order 482 shipped'
+match = re.search(r'\d+', text)
+print(match.group() if match else 'No number')`},
+    {title:"28. Try...Except", desc:"Handle an exception safely.", code:"", solution:String.raw`try:
+    result = int('42')
+except ValueError:
+    result = 0
+print(result)`},
+    {title:"29. String Formatting", desc:"Format values into a string.", code:"", solution:String.raw`name, score = 'Alex', 95
+print(f'{name} scored {score}%')`},
+    {title:"30. None", desc:"Use None to represent no value.", code:"", solution:String.raw`result = None
+if result is None:
+    print('No result yet')`},
+    {title:"31. Classes/Objects", desc:"Create a class and an instance.", code:"", solution:String.raw`class Person:
+    def __init__(self, name):
+        self.name = name
+
+p = Person('Mia')
+print(p.name)`},
+    {title:"32. __init__ Method", desc:"Initialize instance attributes.", code:"", solution:String.raw`class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+r = Rectangle(4, 5)
+print(r.width * r.height)`},
+    {title:"33. self Parameter", desc:"Access instance data through self.", code:"", solution:String.raw`class Counter:
+    def __init__(self):
+        self.value = 0
+    def increment(self):
+        self.value += 1
+
+c = Counter()
+c.increment()
+print(c.value)`},
+    {title:"34. Class Properties", desc:"Expose an attribute through a property.", code:"", solution:String.raw`class Temperature:
+    def __init__(self, celsius):
+        self._celsius = celsius
+    @property
+    def celsius(self):
+        return self._celsius
+
+t = Temperature(22)
+print(t.celsius)`},
+    {title:"35. Class Methods", desc:"Use @classmethod to create class-level behavior.", code:"", solution:String.raw`class User:
+    count = 0
+    def __init__(self):
+        User.count += 1
+    @classmethod
+    def total(cls):
+        return cls.count
+
+User(); User()
+print(User.total())`},
+    {title:"36. Magic Methods", desc:"Customize built-in behavior with a magic method.", code:"", solution:String.raw`class Box:
+    def __init__(self, size):
+        self.size = size
+    def __len__(self):
+        return self.size
+
+print(len(Box(3)))`},
+    {title:"37. Inheritance", desc:"Extend a base class.", code:"", solution:String.raw`class Animal:
+    def speak(self):
+        return 'sound'
+class Dog(Animal):
+    def speak(self):
+        return 'woof'
+
+print(Dog().speak())`},
+    {title:"38. Polymorphism", desc:"Call a shared method on different object types.", code:"", solution:String.raw`class Cat:
+    def sound(self): return 'meow'
+class Dog:
+    def sound(self): return 'woof'
+
+for animal in (Cat(), Dog()):
+    print(animal.sound())`},
+    {title:"39. Encapsulation", desc:"Protect internal state with methods/properties.", code:"", solution:String.raw`class BankAccount:
+    def __init__(self, balance=0):
+        self.__balance = balance
+    def deposit(self, amount):
+        self.__balance += amount
+    def get_balance(self):
+        return self.__balance
+
+account = BankAccount(10)
+account.deposit(5)
+print(account.get_balance())`}
+  ],
+  tip:"Topic 16 (Match) needs Python 3.10+, which the built-in engine supports. Write first, peek second!",
+  challenge:{prompt:"Write a function greet(name) that returns Hello, <name>! and print the result for the name 'Sam'.",
+    starter:"",
+    solution:String.raw`def greet(name):
+    return f"Hello, {name}!"
+
+print(greet("Sam"))`}
+});
 /* =====================  PYTHON ENGINE  ===================== */
 let pyodide = null, currentOut = null;
 const statusEl = document.getElementById("pyStatus"), statusText = document.getElementById("pyStatusText");
@@ -1197,9 +1381,7 @@ function renderLesson(i) {
   main.append(el("p", {}, "These examples are <b>live</b>. Edit the code, press <b>Run</b>, and see what happens. You can't break anything!"));
   L.examples.forEach((ex, n) => {
     main.append(makeEditor("Example " + (i + 1) + "." + (n + 1) + " — " + ex.title, ex.desc, ex.code));
-    const hint = el("div", { class: "practice-hint" },
-      '<span class="hint-label">✏️ Practice:</span><span>Change a value, word, or number in this example—try changing <code>2026</code> to <code>2027</code>—then click <b>Run</b> again. Predict the output before you run it!</span>');
-    main.append(hint);
+    if (ex.solution) { const sd = el("details", {}, "<summary>Show solution</summary><pre></pre>"); sd.querySelector("pre").textContent = ex.solution; main.append(sd); }
   });
 
   if (L.tip) main.append(el("div", { class: "tip" }, "<span>💡</span><div>" + L.tip + "</div>"));
