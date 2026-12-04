@@ -1,5 +1,7 @@
 # PyLearn
 
+**🌐 Live site:** https://srinipusuluri.github.io/Pylearn/
+
 Learn Python in your browser. PyLearn is a single-page, interactive tutorial: read a short lesson, edit the example code, and run it right on the page. No install, no sign-up, no server.
 
 ## Features
@@ -44,3 +46,9 @@ Open the live GitHub Pages site for this repository, or download index.html and 
 ## Author
 
 Built by Srini Pusuluri (https://github.com/srinipusuluri).
+
+---
+
+## 📬 Connect with me
+
+Suggestions, questions or job opportunities? Reach me on LinkedIn: **[Srinivasa Pusuluri](https://www.linkedin.com/in/pusulurisrinivasa/)**
